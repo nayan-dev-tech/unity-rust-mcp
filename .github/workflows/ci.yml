@@ -16,7 +16,7 @@ jobs:
       run:
         working-directory: rust-server
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test
       - run: cargo build --release
@@ -25,7 +25,7 @@ jobs:
     name: Validate Unity package layout & metadata
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - shell: pwsh
         run: |
           $pkg = Get-Content 'unity-package/package.json' -Raw | ConvertFrom-Json
