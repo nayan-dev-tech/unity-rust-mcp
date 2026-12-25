@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust:
+    name: Rust test & release build (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: rust-server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - run: cargo build --release
+
+  unity-package:
+    name: Validate Unity package layout & metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          $pkg = Get-Content 'unity-package/package.json' -Raw | ConvertFrom-Json
+          if (-not $pkg.name -or -not $pkg.version) { throw 'Invalid package.json' }
+          $missing = @()
+          Get-ChildItem 'unity-package/Editor' -Recurse -File -Include '*.cs','*.asmdef' | ForEach-Object {
+            if (-not (Test-Path "$($_.FullName).meta")) { $missing += $_.FullName }
+          }
+          if ($missing.Count -gt 0) {
+            Write-Host "Missing .meta files:`n$($missing -join "`n")"
+            exit 1
+          }
+          Write-Host "unity-package OK ($($pkg.name) $($pkg.version))"

@@ -1,0 +1,40 @@
+{
+  "name": "com.nayandev.unity-rust-mcp",
+  "version": "2.0.0",
+  "mcpName": "io.github.nayan-dev-tech/unity-rust-mcp",
+  "displayName": "Unity Rust MCP Pro (6.3 LTS)",
+  "description": "Ultra-fast pure-Rust MCP server for Unity 6.3 LTS with 124 commands: live PNG visual capture (look), in-memory Roslyn C# exec, transactional batching with Undo rollback, URP PBR materials, shaders, lighting presets, UI builder, terrain/scatter, build runner, profiler, and Blender-to-Unity asset pipeline.",
+  "unity": "6000.3",
+  "license": "MIT",
+  "author": {
+    "name": "Nayan Dev Tech",
+    "url": "https://github.com/nayan-dev-tech"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nayan-dev-tech/unity-rust-mcp.git",
+    "directory": "unity-package"
+  },
+  "homepage": "https://github.com/nayan-dev-tech/unity-rust-mcp#readme",
+  "documentationUrl": "https://github.com/nayan-dev-tech/unity-rust-mcp#readme",
+  "changelogUrl": "https://github.com/nayan-dev-tech/unity-rust-mcp/releases",
+  "licensesUrl": "https://github.com/nayan-dev-tech/unity-rust-mcp/blob/main/LICENSE",
+  "bugs": {
+    "url": "https://github.com/nayan-dev-tech/unity-rust-mcp/issues"
+  },
+  "keywords": [
+    "unity",
+    "unity6",
+    "mcp",
+    "rust",
+    "model-context-protocol",
+    "editor-tooling",
+    "ai-tools",
+    "urp",
+    "blender"
+  ],
+  "type": "tool",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}
