@@ -35,6 +35,6 @@ jobs:
         run: cargo build --release --target ${{ matrix.target }}
       - shell: pwsh
         run: Copy-Item "rust-server/target/${{ matrix.target }}/release/${{ matrix.bin }}" "${{ matrix.asset }}"
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: ${{ matrix.asset }}
